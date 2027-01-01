@@ -637,108 +637,84 @@
 </script>
 <script>
   var WORK_CATALOG = [
-    {
-      category: "Common works",
-      items: [
-        { id: "clearance", name: "House clearance", sub: "Full property waste & furniture removal", price: 500, unit: "load(s)", defaultQty: 1, scalable: false },
-        { id: "wallpaper", name: "Wallpaper stripping", sub: "Per room", price: 240, unit: "room(s)", defaultQty: 2, scalable: false },
-        { id: "skim", name: "Skim plastering", sub: "Walls & ceiling skim per room", price: 550, unit: "room(s)", defaultQty: 2, scalable: false },
-        { id: "board", name: "New board or full replaster", sub: "Plasterboard & skim per room", price: 950, unit: "room(s)", defaultQty: 1, scalable: false },
-        { id: "decorate", name: "Whole house decoration", sub: "Includes wall prep, filling & painting", price: 2800, unit: "property", defaultQty: 1, scalable: true },
-        { id: "flooring", name: "New carpets or laminate/LVT flooring", sub: "Supply & fit per room", price: 550, unit: "room(s)", defaultQty: 3, scalable: false },
-        { id: "kitchen", name: "New kitchen supply and fit", sub: "Units, worktops, sink & installation", price: 8500, unit: "kitchen", defaultQty: 1, scalable: true },
-        { id: "bathroom", name: "New bathroom (full refit)", sub: "Suite, tiling, plumbing & flooring", price: 5800, unit: "bathroom(s)", defaultQty: 1, scalable: false },
-        { id: "garden", name: "Garden maintenance and clearance", sub: "Tidy up, hedge & overgrowth removal", price: 420, unit: "day(s)", defaultQty: 1, scalable: false },
-        { id: "deepclean", name: "Deep clean", sub: "End-of-works builders & sparkle clean", price: 320, unit: "property", defaultQty: 1, scalable: true }
-      ]
-    },
-    {
-      category: "Conversions & extensions",
-      items: [
-        { id: "garageconv", name: "Garage conversion (single garage)", sub: "Insulation, front wall/window, electrics & plastering", price: 11500, unit: "garage", defaultQty: 1, scalable: false },
-        { id: "loftvelux", name: "Loft conversion (Velux / rooflight)", sub: "Structural floor, staircase, insulation & electrics", price: 26000, unit: "loft", defaultQty: 1, scalable: false },
-        { id: "loftdormer", name: "Loft conversion (Dormer)", sub: "Full rear dormer, staircase, electrics & plastering", price: 36000, unit: "loft", defaultQty: 1, scalable: false },
-        { id: "extension", name: "Single-storey rear extension (approx. 15m²)", sub: "Shell, roof, windows, plastering & first/second fix", price: 32000, unit: "extension", defaultQty: 1, scalable: false },
-        { id: "rsjwall", name: "Load-bearing wall removal (RSJ steel)", sub: "Open-plan knock-through, steel beam & making good", price: 2400, unit: "wall(s)", defaultQty: 1, scalable: false }
-      ]
-    },
-    {
-      category: "Roof repairs & garden options",
-      items: [
-        { id: "roofrepair", name: "Roof repairs", sub: "Tile replacement, ridge repointing & flashing", price: 750, unit: "job", defaultQty: 1, scalable: false },
-        { id: "feltpatch", name: "Flat roof / felt repair", sub: "Garage or bay window roof repair", price: 450, unit: "patch", defaultQty: 1, scalable: false },
-        { id: "patio", name: "Driveway, patio or decking", sub: "New block paving, slabs or timber deck", price: 3800, unit: "area", defaultQty: 1, scalable: false },
-        { id: "fencing", name: "Fencing installation", sub: "Closeboard/lap panels & concrete posts", price: 155, unit: "bay(s)", defaultQty: 6, scalable: false }
-      ]
-    },
-    {
-      category: "Preparation & finishes",
-      items: [
-        { id: "stripout", name: "Strip-out for works", sub: "Removing old kitchen, bathroom or units", price: 650, unit: "room/load", defaultQty: 1, scalable: false },
-        { id: "patchplaster", name: "Patch plastering", sub: "Localised wall & ceiling repairs", price: 280, unit: "area(s)", defaultQty: 2, scalable: false },
-        { id: "ceiling", name: "Ceiling overboarding & skim", sub: "Board over Artex/cracked ceiling & skim", price: 520, unit: "room(s)", defaultQty: 1, scalable: false },
-        { id: "skiphire", name: "Skip hire (8-yard builders skip)", sub: "Delivery, permit & waste collection", price: 340, unit: "skip(s)", defaultQty: 1, scalable: false },
-        { id: "mould", name: "Mould treatment & stain blocking", sub: "Anti-fungal wash & damp seal", price: 280, unit: "room(s)", defaultQty: 1, scalable: false }
-      ]
-    },
-    {
-      category: "Joinery & glazing",
-      items: [
-        { id: "intdoor", name: "Internal door supply and fit", sub: "Oak/white moulded door, handles & hinges", price: 220, unit: "door(s)", defaultQty: 4, scalable: false },
-        { id: "skirting", name: "Skirting boards & architrave", sub: "MDF/softwood supply & fit per room", price: 240, unit: "room(s)", defaultQty: 2, scalable: false },
-        { id: "extdoor", name: "External composite / uPVC door", sub: "Supply & FENSA-compliant installation", price: 1250, unit: "door(s)", defaultQty: 1, scalable: false },
-        { id: "windows", name: "Full window replacement", sub: "A-rated double glazed uPVC units", price: 580, unit: "window(s)", defaultQty: 4, scalable: false },
-        { id: "locks", name: "Lock replacement", sub: "Anti-snap Euro cylinder / mortice upgrade", price: 110, unit: "lock(s)", defaultQty: 2, scalable: false }
-      ]
-    },
-    {
-      category: "Plumbing & electrics",
-      items: [
-        { id: "rewire", name: "Full electrical rewire", sub: "Complete rewire, 18th Ed. consumer unit & cert", price: 4200, unit: "property", defaultQty: 1, scalable: true },
-        { id: "eicr", name: "Electrical testing (EICR)", sub: "Landlord / homebuyer safety certificate", price: 190, unit: "certificate", defaultQty: 1, scalable: false },
-        { id: "sockets", name: "Socket / downlight replacement", sub: "Upgrading faceplates or LED spotlights", price: 55, unit: "point(s)", defaultQty: 6, scalable: false },
-        { id: "boiler", name: "Combi boiler replacement", sub: "Supply, system flush & Gas Safe installation", price: 2800, unit: "boiler", defaultQty: 1, scalable: false },
-        { id: "radiator", name: "Radiator replacement", sub: "Supply & fit Type 22 convector radiator + TRV", price: 270, unit: "radiator(s)", defaultQty: 3, scalable: false },
-        { id: "gassafety", name: "Gas safety check & boiler service", sub: "CP12 certificate & annual service", price: 100, unit: "check", defaultQty: 1, scalable: false }
-      ]
-    }
+    { category: "Common works", items: [
+      { id: "clearance", name: "House clearance", sub: "Full property waste & furniture removal", price: 500, unit: "load(s)", defaultQty: 1, scalable: false },
+      { id: "wallpaper", name: "Wallpaper stripping", sub: "Per room", price: 240, unit: "room(s)", defaultQty: 2, scalable: false },
+      { id: "skim", name: "Skim plastering", sub: "Walls & ceiling skim per room", price: 550, unit: "room(s)", defaultQty: 2, scalable: false },
+      { id: "board", name: "New board or full replaster", sub: "Plasterboard & skim per room", price: 950, unit: "room(s)", defaultQty: 1, scalable: false },
+      { id: "decorate", name: "Whole house decoration", sub: "Includes wall prep, filling & painting", price: 2800, unit: "property", defaultQty: 1, scalable: true },
+      { id: "flooring", name: "New carpets or laminate/LVT flooring", sub: "Supply & fit per room", price: 550, unit: "room(s)", defaultQty: 3, scalable: false },
+      { id: "kitchen", name: "New kitchen supply and fit", sub: "Units, worktops, sink & installation", price: 8500, unit: "kitchen", defaultQty: 1, scalable: true },
+      { id: "bathroom", name: "New bathroom (full refit)", sub: "Suite, tiling, plumbing & flooring", price: 5800, unit: "bathroom(s)", defaultQty: 1, scalable: false },
+      { id: "garden", name: "Garden maintenance and clearance", sub: "Tidy up, hedge & overgrowth removal", price: 420, unit: "day(s)", defaultQty: 1, scalable: false },
+      { id: "deepclean", name: "Deep clean", sub: "End-of-works builders & sparkle clean", price: 320, unit: "property", defaultQty: 1, scalable: true }
+    ]},
+    { category: "Conversions & extensions", items: [
+      { id: "garageconv", name: "Garage conversion (single garage)", sub: "Insulation, front wall/window, electrics & plastering", price: 11500, unit: "garage", defaultQty: 1, scalable: false },
+      { id: "loftvelux", name: "Loft conversion (Velux / rooflight)", sub: "Structural floor, staircase, insulation & electrics", price: 26000, unit: "loft", defaultQty: 1, scalable: false },
+      { id: "loftdormer", name: "Loft conversion (Dormer)", sub: "Full rear dormer, staircase, electrics & plastering", price: 36000, unit: "loft", defaultQty: 1, scalable: false },
+      { id: "extension", name: "Single-storey rear extension (approx. 15m²)", sub: "Shell, roof, windows, plastering & first/second fix", price: 32000, unit: "extension", defaultQty: 1, scalable: false },
+      { id: "rsjwall", name: "Load-bearing wall removal (RSJ steel)", sub: "Open-plan knock-through, steel beam & making good", price: 2400, unit: "wall(s)", defaultQty: 1, scalable: false }
+    ]},
+    { category: "Roof repairs & garden options", items: [
+      { id: "roofrepair", name: "Roof repairs", sub: "Tile replacement, ridge repointing & flashing", price: 750, unit: "job", defaultQty: 1, scalable: false },
+      { id: "feltpatch", name: "Flat roof / felt repair", sub: "Garage or bay window roof repair", price: 450, unit: "patch", defaultQty: 1, scalable: false },
+      { id: "patio", name: "Driveway, patio or decking", sub: "New block paving, slabs or timber deck", price: 3800, unit: "area", defaultQty: 1, scalable: false },
+      { id: "fencing", name: "Fencing installation", sub: "Closeboard/lap panels & concrete posts", price: 155, unit: "bay(s)", defaultQty: 6, scalable: false }
+    ]},
+    { category: "Preparation & finishes", items: [
+      { id: "stripout", name: "Strip-out for works", sub: "Removing old kitchen, bathroom or units", price: 650, unit: "room/load", defaultQty: 1, scalable: false },
+      { id: "patchplaster", name: "Patch plastering", sub: "Localised wall & ceiling repairs", price: 280, unit: "area(s)", defaultQty: 2, scalable: false },
+      { id: "ceiling", name: "Ceiling overboarding & skim", sub: "Board over Artex/cracked ceiling & skim", price: 520, unit: "room(s)", defaultQty: 1, scalable: false },
+      { id: "skiphire", name: "Skip hire (8-yard builders skip)", sub: "Delivery, permit & waste collection", price: 340, unit: "skip(s)", defaultQty: 1, scalable: false },
+      { id: "mould", name: "Mould treatment & stain blocking", sub: "Anti-fungal wash & damp seal", price: 280, unit: "room(s)", defaultQty: 1, scalable: false }
+    ]},
+    { category: "Joinery & glazing", items: [
+      { id: "intdoor", name: "Internal door supply and fit", sub: "Oak/white moulded door, handles & hinges", price: 220, unit: "door(s)", defaultQty: 4, scalable: false },
+      { id: "skirting", name: "Skirting boards & architrave", sub: "MDF/softwood supply & fit per room", price: 240, unit: "room(s)", defaultQty: 2, scalable: false },
+      { id: "extdoor", name: "External composite / uPVC door", sub: "Supply & FENSA-compliant installation", price: 1250, unit: "door(s)", defaultQty: 1, scalable: false },
+      { id: "windows", name: "Full window replacement", sub: "A-rated double glazed uPVC units", price: 580, unit: "window(s)", defaultQty: 4, scalable: false },
+      { id: "locks", name: "Lock replacement", sub: "Anti-snap Euro cylinder / mortice upgrade", price: 110, unit: "lock(s)", defaultQty: 2, scalable: false }
+    ]},
+    { category: "Plumbing & electrics", items: [
+      { id: "rewire", name: "Full electrical rewire", sub: "Complete rewire, 18th Ed. consumer unit & cert", price: 4200, unit: "property", defaultQty: 1, scalable: true },
+      { id: "eicr", name: "Electrical testing (EICR)", sub: "Landlord / homebuyer safety certificate", price: 190, unit: "certificate", defaultQty: 1, scalable: false },
+      { id: "sockets", name: "Socket / downlight replacement", sub: "Upgrading faceplates or LED spotlights", price: 55, unit: "point(s)", defaultQty: 6, scalable: false },
+      { id: "boiler", name: "Combi boiler replacement", sub: "Supply, system flush & Gas Safe installation", price: 2800, unit: "boiler", defaultQty: 1, scalable: false },
+      { id: "radiator", name: "Radiator replacement", sub: "Supply & fit Type 22 convector radiator + TRV", price: 270, unit: "radiator(s)", defaultQty: 3, scalable: false },
+      { id: "gassafety", name: "Gas safety check & boiler service", sub: "CP12 certificate & annual service", price: 100, unit: "check", defaultQty: 1, scalable: false }
+    ]}
   ];
 
   var selectedWorks = {};
+
   function renderCatalog() {
     var container = document.getElementById('work-categories-list');
     if (!container) return;
     container.innerHTML = '';
-
     WORK_CATALOG.forEach(function(cat) {
       var section = document.createElement('div');
       section.className = 'mb-4';
-
       var header = document.createElement('div');
       header.className = 'd-flex justify-content-between align-items-center py-2 border-bottom mb-3';
       header.style.cursor = 'pointer';
       header.innerHTML = '<span class="fw-bold" style="color:#364d59;">▾ ' + cat.category + '</span><span class="small text-muted">' + cat.items.length + ' items</span>';
-
       var grid = document.createElement('div');
       grid.className = 'row g-2';
       header.onclick = function() { grid.classList.toggle('d-none'); };
-
       cat.items.forEach(function(item) {
         var col = document.createElement('div');
         col.className = 'col-md-6 work-item-card';
         col.setAttribute('data-name', (item.name + ' ' + item.sub).toLowerCase());
-
         var label = document.createElement('label');
         label.className = 'border rounded-3 p-3 d-flex align-items-start gap-3 w-100 h-100';
         label.style.cursor = 'pointer';
-
         var cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.className = 'form-check-input mt-1';
         cb.style.minWidth = '18px';
         cb.style.minHeight = '18px';
         cb.checked = !!selectedWorks[item.id];
-
         cb.onchange = function() {
           if (cb.checked) {
             selectedWorks[item.id] = { item: item, qty: item.defaultQty };
@@ -751,33 +727,28 @@
           }
           document.getElementById('chosen-counter').innerText = Object.keys(selectedWorks).length + ' chosen manually';
         };
-
         var textWrap = document.createElement('div');
         var titleDiv = document.createElement('div');
         titleDiv.className = 'fw-semibold';
         titleDiv.style.color = '#364d59';
         titleDiv.innerText = item.name;
         textWrap.appendChild(titleDiv);
-
         if (item.sub) {
           var subDiv = document.createElement('div');
           subDiv.className = 'small text-muted';
           subDiv.innerText = item.sub;
           textWrap.appendChild(subDiv);
         }
-
         label.appendChild(cb);
         label.appendChild(textWrap);
         col.appendChild(label);
         grid.appendChild(col);
       });
-
       section.appendChild(header);
       section.appendChild(grid);
       container.appendChild(section);
     });
   }
-
   function filterWorks() {
     var q = document.getElementById('work-search').value.toLowerCase().trim();
     document.querySelectorAll('.work-item-card').forEach(function(card) {
@@ -806,34 +777,21 @@
       var badge = document.getElementById('badge-' + s);
       var label = document.getElementById('label-' + s);
       if (s < step) {
-        badge.style.background = '#364d59';
-        badge.style.color = '#fff';
-        badge.innerText = '✓';
-        label.className = 'fw-semibold';
-        label.style.color = '#364d59';
+        badge.style.background = '#364d59'; badge.style.color = '#fff'; badge.innerText = '✓';
+        label.className = 'fw-semibold'; label.style.color = '#364d59';
       } else if (s === step) {
-        badge.style.background = '#feb900';
-        badge.style.color = '#fff';
-        badge.innerText = s;
-        label.className = 'fw-bold';
-        label.style.color = '#364d59';
+        badge.style.background = '#feb900'; badge.style.color = '#fff'; badge.innerText = s;
+        label.className = 'fw-bold'; label.style.color = '#364d59';
       } else {
-        badge.style.background = '#fff';
-        badge.style.color = '#6c757d';
-        badge.innerText = s;
+        badge.style.background = '#fff'; badge.style.color = '#6c757d'; badge.innerText = s;
         label.className = 'fw-semibold text-muted';
       }
     }
     document.getElementById('pane-' + step).classList.remove('d-none');
-
-    var estSection = document.getElementById('estimator');
-    if (estSection) {
-      var topPos = estSection.getBoundingClientRect().top + window.pageYOffset - 90;
-      window.scrollTo({ top: topPos, behavior: 'smooth' });
+    var est = document.getElementById('estimator');
+    if (est) {
+      window.scrollTo({ top: est.offsetTop - 80, behavior: 'instant' });
     }
-  }
-
-    document.getElementById('pane-' + step).classList.remove('d-none');
   }
 
   function buildQuantitiesStep() {
@@ -841,42 +799,21 @@
     if (keys.length === 0) { alert('Please select at least one item of work first.'); return; }
     var list = document.getElementById('quantities-list');
     list.innerHTML = '';
-
     keys.forEach(function(key) {
       var entry = selectedWorks[key];
       var row = document.createElement('div');
       row.className = 'd-flex flex-wrap justify-content-between align-items-center border rounded-3 p-3 mb-2 gap-2';
-
       var info = document.createElement('div');
       info.innerHTML = '<div class="fw-bold" style="color:#364d59;">' + entry.item.name + '</div><div class="small text-muted">Unit: ' + entry.item.unit + '</div>';
-
       var controls = document.createElement('div');
       controls.className = 'd-flex align-items-center gap-2';
-
-      var btnM = document.createElement('button');
-      btnM.type = 'button';
-      btnM.className = 'btn btn-sm btn-outline-secondary fw-bold';
-      btnM.style.width = '32px';
-      btnM.innerText = '−';
-
-      var qtySpan = document.createElement('span');
-      qtySpan.className = 'fw-bold px-2';
-      qtySpan.innerText = entry.qty;
-
-      var btnP = document.createElement('button');
-      btnP.type = 'button';
-      btnP.className = 'btn btn-sm btn-outline-secondary fw-bold';
-      btnP.style.width = '32px';
-      btnP.innerText = '+';
-
+      var btnM = document.createElement('button'); btnM.type = 'button'; btnM.className = 'btn btn-sm btn-outline-secondary fw-bold'; btnM.style.width = '32px'; btnM.innerText = '−';
+      var qtySpan = document.createElement('span'); qtySpan.className = 'fw-bold px-2'; qtySpan.innerText = entry.qty;
+      var btnP = document.createElement('button'); btnP.type = 'button'; btnP.className = 'btn btn-sm btn-outline-secondary fw-bold'; btnP.style.width = '32px'; btnP.innerText = '+';
       btnM.onclick = function() { if (entry.qty > 1) { entry.qty--; qtySpan.innerText = entry.qty; } };
       btnP.onclick = function() { entry.qty++; qtySpan.innerText = entry.qty; };
-
-      controls.appendChild(btnM);
-      controls.appendChild(qtySpan);
-      controls.appendChild(btnP);
-      row.appendChild(info);
-      row.appendChild(controls);
+      controls.appendChild(btnM); controls.appendChild(qtySpan); controls.appendChild(btnP);
+      row.appendChild(info); row.appendChild(controls);
       list.appendChild(row);
     });
     showPane(3);
@@ -888,11 +825,9 @@
     var typeMult = parseFloat(document.getElementById('p-type').value);
     var bedMult = parseFloat(document.getElementById('p-beds').value);
     var finishMult = parseFloat(document.getElementById('p-finish').value);
-
     var tbody = document.getElementById('breakdown-body');
     tbody.innerHTML = '';
     var grandTotal = 0;
-
     keys.forEach(function(key) {
       var entry = selectedWorks[key];
       var mult = entry.item.scalable ? (typeMult * bedMult * finishMult) : finishMult;
@@ -900,7 +835,6 @@
       var low = Math.round((itemCost * 0.9) / 50) * 50;
       var high = Math.round((itemCost * 1.15) / 50) * 50;
       grandTotal += itemCost;
-
       var tr = document.createElement('tr');
       var td1 = document.createElement('td'); td1.innerText = entry.item.name; td1.className = 'fw-bold';
       var td2 = document.createElement('td'); td2.innerText = entry.qty + ' ' + entry.item.unit; td2.className = 'text-center';
@@ -908,16 +842,13 @@
       tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
       tbody.appendChild(tr);
     });
-
     var totalLow = Math.round((grandTotal * 0.9) / 250) * 250;
     var totalHigh = Math.round((grandTotal * 1.15) / 250) * 250;
     var weeksMin = Math.max(1, Math.round(grandTotal / 4500));
     var weeksMax = Math.max(2, Math.round(grandTotal / 3200));
-
     var propSummary = document.getElementById('p-beds').selectedOptions[0].text + ' ' + document.getElementById('p-type').selectedOptions[0].text + ' • ' + document.getElementById('p-finish').selectedOptions[0].text;
     var pc = document.getElementById('p-postcode').value.trim().toUpperCase();
     if (pc) propSummary += ' • Postcode: ' + pc;
-
     document.getElementById('final-range').innerText = '£' + totalLow.toLocaleString('en-GB') + ' – £' + totalHigh.toLocaleString('en-GB');
     document.getElementById('final-meta').innerText = propSummary;
     document.getElementById('final-duration').innerText = 'Est. ' + weeksMin + ' – ' + weeksMax + ' Weeks';
@@ -940,6 +871,7 @@
 
   renderCatalog();
 </script>
+
 
 
 </body>
