@@ -215,41 +215,59 @@
 <section id="estimator" class="section">
   <div class="container section-title" data-aos="fade-up">
     <h2>Refurbishment Cost Estimator</h2>
-    <p>Get a rough guide price and timeline for your renovation project in the East Midlands before making an offer.</p>
+    <p>Get a rough cost for the work before you make an offer in Shirebrook, Mansfield &amp; the East Midlands.</p>
   </div>
 
   <div class="container" data-aos="fade-up" data-aos-delay="100">
     <div class="row justify-content-center">
-      <div class="col-lg-9">
-        <div class="bg-white p-4 p-md-5 rounded shadow-sm">
+      <div class="col-lg-10">
 
-          <!-- Progress Bar -->
-          <div class="mb-4">
-            <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
-              <span id="wiz-step-label">Step 1 of 4: Property Details</span>
-              <span id="wiz-percent">25%</span>
+        <!-- Stepper Bar -->
+        <div class="bg-white rounded-3 p-3 p-md-4 shadow-sm mb-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2" style="cursor:pointer;" onclick="navStep(1)">
+              <span class="badge rounded-circle d-flex align-items-center justify-content-center" id="badge-1" style="width:30px;height:30px;background:#feb900;color:#fff;font-weight:700;">1</span>
+              <span class="fw-bold" id="label-1" style="color:#364d59;">Property</span>
             </div>
-            <div class="progress" style="height: 8px;">
-              <div id="wiz-progress" class="progress-bar" role="progressbar" style="width: 25%; background-color: #feb900;"></div>
+            <div class="flex-grow-1 border-top mx-2 d-none d-md-block"></div>
+            <div class="d-flex align-items-center gap-2" style="cursor:pointer;" onclick="navStep(2)">
+              <span class="badge rounded-circle d-flex align-items-center justify-content-center border" id="badge-2" style="width:30px;height:30px;background:#fff;color:#6c757d;">2</span>
+              <span class="fw-semibold text-muted" id="label-2">Scope</span>
+            </div>
+            <div class="flex-grow-1 border-top mx-2 d-none d-md-block"></div>
+            <div class="d-flex align-items-center gap-2" style="cursor:pointer;" onclick="navStep(3)">
+              <span class="badge rounded-circle d-flex align-items-center justify-content-center border" id="badge-3" style="width:30px;height:30px;background:#fff;color:#6c757d;">3</span>
+              <span class="fw-semibold text-muted" id="label-3">Quantities</span>
+            </div>
+            <div class="flex-grow-1 border-top mx-2 d-none d-md-block"></div>
+            <div class="d-flex align-items-center gap-2" style="cursor:pointer;" onclick="navStep(4)">
+              <span class="badge rounded-circle d-flex align-items-center justify-content-center border" id="badge-4" style="width:30px;height:30px;background:#fff;color:#6c757d;">4</span>
+              <span class="fw-semibold text-muted" id="label-4">Estimate</span>
             </div>
           </div>
+        </div>
 
-          <!-- STEP 1: Property Type & Size -->
-          <div class="wiz-step" id="step-1">
-            <h4 class="mb-3 fw-bold">1. What type of property are you renovating?</h4>
+        <!-- Main Card -->
+        <div class="bg-white rounded-3 p-4 p-md-5 shadow-sm">
+
+          <!-- STEP 1: PROPERTY -->
+          <div class="est-pane" id="pane-1">
+            <h3 class="fw-bold mb-1" style="color:#364d59;">1. Property details</h3>
+            <p class="text-muted small mb-4">Tell us the basics about the property so we can scale material and labour estimates.</p>
+
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Property Type</label>
-                <select id="wiz-type" class="form-select form-select-lg">
-                  <option value="1.0">Flat / Apartment</option>
-                  <option value="1.05">Terraced House</option>
-                  <option value="1.15" selected>Semi-Detached House</option>
-                  <option value="1.3">Detached House / Bungalow</option>
+                <label class="form-label fw-semibold">Property type</label>
+                <select id="p-type" class="form-select form-select-lg">
+                  <option value="1.0">Flat / Maisonette</option>
+                  <option value="1.05">Terraced house</option>
+                  <option value="1.15" selected>Semi-detached house</option>
+                  <option value="1.3">Detached house / Bungalow</option>
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Number of Bedrooms</label>
-                <select id="wiz-beds" class="form-select form-select-lg">
+                <label class="form-label fw-semibold">Bedrooms</label>
+                <select id="p-beds" class="form-select form-select-lg">
                   <option value="0.85">1 Bedroom</option>
                   <option value="1.0">2 Bedrooms</option>
                   <option value="1.2" selected>3 Bedrooms</option>
@@ -257,123 +275,101 @@
                   <option value="1.75">5+ Bedrooms</option>
                 </select>
               </div>
-                         <div class="col-12">
-             <label class="form-label fw-semibold">Property Postcode <span class="text-muted fw-normal">(e.g. NG20, S40, NG1)</span></label>
-             <input type="text" id="wiz-postcode" class="form-control form-control-lg text-uppercase" placeholder="Enter postcode (e.g. NG18 2AA)" oninput="checkPostcode()">
-             <small id="postcode-msg" class="fw-semibold d-block mt-1"></small>
-           </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Target finish quality</label>
+                <select id="p-finish" class="form-select form-select-lg">
+                  <option value="1.0">Standard (Landlord / Buy-to-Let)</option>
+                  <option value="1.2" selected>Modern (Homeowner standard)</option>
+                  <option value="1.5">High-End (Bespoke finishes)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Postcode <span class="text-muted fw-normal">(Optional)</span></label>
+                <input type="text" id="p-postcode" class="form-control form-control-lg text-uppercase" placeholder="e.g. NG20, S40, NG1" oninput="verifyArea()">
+                <small id="p-area-msg" class="d-block mt-1 fw-semibold"></small>
+              </div>
             </div>
-            <div class="text-end">
-              <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900;" onclick="goToStep(2)">Next Step →</button>
+
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900; border:0;" onclick="navStep(2)">Continue to Scope →</button>
             </div>
           </div>
 
-          <!-- STEP 2: Specification / Finish -->
-          <div class="wiz-step d-none" id="step-2">
-            <h4 class="mb-3 fw-bold">2. Choose your target finish level</h4>
-            <div class="row g-3 mb-4">
-              <div class="col-md-4">
-                <div class="border rounded p-3 h-100 finish-card" style="cursor:pointer;" onclick="selectFinish(this, 1.0, 'Standard / Buy-to-Let')">
-                  <h5 class="fw-bold mb-1">Standard</h5>
-                  <span class="badge bg-secondary mb-2">Rental / Refresh</span>
-                  <p class="small text-muted mb-0">Durable, cost-effective fittings ideal for landlords and quick turnarounds.</p>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="border border-warning border-2 rounded p-3 h-100 finish-card bg-light" style="cursor:pointer;" onclick="selectFinish(this, 1.25, 'Modern Homeowner')">
-                  <h5 class="fw-bold mb-1">Modern</h5>
-                  <span class="badge text-dark mb-2" style="background:#feb900;">Most Popular</span>
-                  <p class="small text-muted mb-0">Contemporary kitchens, sleek bathrooms, and quality finishes for homeowners.</p>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="border rounded p-3 h-100 finish-card" style="cursor:pointer;" onclick="selectFinish(this, 1.6, 'High-End / Bespoke')">
-                  <h5 class="fw-bold mb-1">High-End</h5>
-                  <span class="badge bg-dark mb-2">Bespoke Luxury</span>
-                  <p class="small text-muted mb-0">Premium materials, designer fixtures, custom joinery, and architectural finishes.</p>
-                </div>
-              </div>
+          <!-- STEP 2: SCOPE -->
+          <div class="est-pane d-none" id="pane-2">
+            <h3 class="fw-bold mb-1" style="color:#364d59;">2. Scope of work</h3>
+            <p class="text-muted small mb-4">Describe your project or select the specific jobs you need below.</p>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">What work is needed? <span class="text-muted fw-normal">(Optional notes)</span></label>
+              <textarea id="p-notes" class="form-control" rows="2" placeholder="e.g. Skim two medium rooms, new flooring in 3 rooms, new kitchen, deep clean."></textarea>
             </div>
-            <input type="hidden" id="wiz-finish-val" value="1.25">
-            <input type="hidden" id="wiz-finish-name" value="Modern Homeowner">
-            <div class="d-flex justify-content-between">
-              <button type="button" class="btn btn-outline-secondary px-4" onclick="goToStep(1)">← Back</button>
-              <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900;" onclick="goToStep(3)">Next Step →</button>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+              <label class="fw-bold mb-0" style="color:#364d59;">Choose the work you need</label>
+              <span class="badge px-3 py-2" id="chosen-counter" style="background:#e3dfd7; color:#364d59;">0 chosen manually</span>
+            </div>
+            <div class="input-group mb-4">
+              <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="work-search" class="form-control" placeholder="Search items of work (e.g. kitchen, plastering, boiler, roof...)" oninput="filterWorks()">
+            </div>
+
+            <div id="work-categories-list"></div>
+
+            <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary px-4" onclick="navStep(1)">← Back</button>
+              <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900; border:0;" onclick="buildQuantitiesStep()">Next: Quantities →</button>
             </div>
           </div>
 
-          <!-- STEP 3: Scope of Works -->
-          <div class="wiz-step d-none" id="step-3">
-            <h4 class="mb-3 fw-bold">3. Select the works required</h4>
-            <div class="row g-2 mb-4">
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="6500" data-weeks="2" checked>
-                  <span><strong>New Kitchen</strong> (Supply &amp; Fit)</span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="4500" data-weeks="2" checked>
-                  <span><strong>Full Bathroom</strong> Refurbishment</span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="3800" data-weeks="1.5">
-                  <span><strong>Full Electrical Rewire</strong> &amp; Consumer Unit</span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="4200" data-weeks="1.5">
-                  <span><strong>New Boiler &amp; Central Heating</strong></span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="3500" data-weeks="2">
-                  <span><strong>Plastering &amp; Full Redecoration</strong></span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="2800" data-weeks="1">
-                  <span><strong>Windows, Doors &amp; Joinery</strong></span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="4500" data-weeks="1.5">
-                  <span><strong>Driveway, Patio &amp; Fencing</strong></span>
-                </label>
-              </div>
-              <div class="col-md-6">
-                <label class="border rounded p-3 d-flex align-items-center gap-2 w-100" style="cursor:pointer;">
-                  <input class="form-check-input wiz-work m-0" type="checkbox" value="28000" data-weeks="6" data-fixed="true">
-                  <span><strong>Loft / Garage Conversion</strong></span>
-                </label>
-              </div>
-            </div>
-            <div class="d-flex justify-content-between">
-              <button type="button" class="btn btn-outline-secondary px-4" onclick="goToStep(2)">← Back</button>
-              <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900;" onclick="showEstimateResult()">Calculate Estimate →</button>
+          <!-- STEP 3: QUANTITIES -->
+          <div class="est-pane d-none" id="pane-3">
+            <h3 class="fw-bold mb-1" style="color:#364d59;">3. Quantities &amp; room counts</h3>
+            <p class="text-muted small mb-4">Adjust the number of rooms, items, or units for the works you selected.</p>
+
+            <div id="quantities-list" class="mb-4"></div>
+
+            <div class="d-flex justify-content-between pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary px-4" onclick="navStep(2)">← Back to Scope</button>
+              <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900; border:0;" onclick="generateFinalEstimate()">View Estimate →</button>
             </div>
           </div>
 
-          <!-- STEP 4: Results -->
-          <div class="wiz-step d-none" id="step-4">
-            <div class="p-4 rounded text-center mb-4" style="background:#f8f9fa; border-left: 5px solid #feb900;">
-              <span class="text-uppercase text-muted small fw-bold">Estimated Refurbishment Budget (East Midlands)</span>
-              <h2 id="wiz-final-price" class="my-2 fw-bold" style="color:#212529; font-size:32px;">£18,000 – £23,000</h2>
-              <p class="mb-2 fw-semibold text-dark">Estimated Timeline: <span id="wiz-final-time" class="text-warning">4 – 6 Weeks</span></p>
-              <p id="wiz-summary-text" class="small text-muted mb-0"></p>
+          <!-- STEP 4: ESTIMATE -->
+          <div class="est-pane d-none" id="pane-4">
+            <div class="p-4 rounded-3 mb-4" style="background:#e3dfd7; border-left: 5px solid #feb900;">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <span class="text-uppercase small fw-bold" style="color:#364d59;">Rough Refurbishment Guide Price</span>
+                  <h2 id="final-range" class="fw-bold my-1" style="font-size:34px; color:#364d59;">£0 – £0</h2>
+                  <p id="final-meta" class="small text-dark mb-0"></p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                  <span class="badge px-3 py-2" id="final-duration" style="background:#364d59; color:#fff;">Est. 2 – 4 Weeks</span>
+                </div>
+              </div>
             </div>
-            <p class="small text-muted text-center mb-4">*Guide prices include labour &amp; standard materials. Final fixed quote provided after a free on-site survey in Shirebrook, Mansfield, Chesterfield, Nottingham or Sheffield.</p>
-            <div class="d-flex flex-wrap justify-content-between gap-2">
-              <button type="button" class="btn btn-outline-secondary px-4" onclick="goToStep(3)">← Edit Works</button>
-              <a href="#get-started" onclick="sendEstimateToForm()" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900;">
-                Request Free Site Visit &amp; Exact Quote
+
+            <h5 class="fw-bold mb-3" style="color:#364d59;">Itemised Breakdown</h5>
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Work Item</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-end">Guide Cost</th>
+                  </tr>
+                </thead>
+                <tbody id="breakdown-body"></tbody>
+              </table>
+            </div>
+
+            <p class="small text-muted mb-4">*This is an automated guide price for East Midlands labour &amp; standard materials to help you budget before making an offer. Book a free site visit with Asta Property Maintenance LTD for a fixed written quote.</p>
+
+            <div class="d-flex flex-wrap justify-content-between gap-2 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary px-4" onclick="navStep(3)">← Edit Quantities</button>
+              <a href="#get-started" onclick="transferToQuoteForm()" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900; border:0;">
+                Send Estimate &amp; Request Free Site Visit
               </a>
             </div>
           </div>
@@ -382,115 +378,9 @@
       </div>
     </div>
   </div>
-    <script>
-    var wizStepTitles = {
-      1: "Step 1 of 4: Property Details",
-      2: "Step 2 of 4: Finish Specification",
-      3: "Step 3 of 4: Scope of Works",
-      4: "Step 4 of 4: Your Guide Estimate"
-    };
-
-    function checkPostcode() {
-      var raw = document.getElementById('wiz-postcode').value.trim().toUpperCase();
-      var msg = document.getElementById('postcode-msg');
-      if (!raw) {
-        msg.innerText = "";
-        return;
-      }
-      var localPrefixes = ['NG', 'S', 'DE', 'DN', 'LN', 'LE'];
-      var isLocal = localPrefixes.some(function(prefix) { return raw.startsWith(prefix); });
-      if (isLocal) {
-        msg.className = "fw-semibold d-block mt-1 text-success";
-        msg.innerText = "✓ Great news! Our Shirebrook-based team covers your area with free site visits.";
-      } else {
-        msg.className = "fw-semibold d-block mt-1 text-warning";
-        msg.innerText = "Note: We primarily cover East Midlands & South Yorkshire, but contact us for full-house projects.";
-      }
-    }
-
-    function goToStep(step) {
-      var steps = document.querySelectorAll('.wiz-step');
-      for (var i = 0; i < steps.length; i++) {
-        steps[i].classList.add('d-none');
-      }
-      var target = document.getElementById('step-' + step);
-      if (target) {
-        target.classList.remove('d-none');
-      }
-      var pct = step * 25;
-      document.getElementById('wiz-progress').style.width = pct + '%';
-      document.getElementById('wiz-percent').innerText = pct + '%';
-      document.getElementById('wiz-step-label').innerText = wizStepTitles[step];
-    }
-
-    function selectFinish(card, val, name) {
-      var cards = document.querySelectorAll('.finish-card');
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].classList.remove('border-warning', 'border-2', 'bg-light');
-      }
-      card.classList.add('border-warning', 'border-2', 'bg-light');
-      document.getElementById('wiz-finish-val').value = val;
-      document.getElementById('wiz-finish-name').value = name;
-    }
-
-    function showEstimateResult() {
-      var typeMult = parseFloat(document.getElementById('wiz-type').value);
-      var bedMult = parseFloat(document.getElementById('wiz-beds').value);
-      var finishMult = parseFloat(document.getElementById('wiz-finish-val').value);
-      var checked = document.querySelectorAll('.wiz-work:checked');
-
-      if (checked.length === 0) {
-        alert("Please select at least one type of work.");
-        return;
-      }
-
-      var total = 0;
-      var weeks = 0;
-      for (var i = 0; i < checked.length; i++) {
-        var cb = checked[i];
-        var base = parseFloat(cb.value);
-        var isFixed = cb.getAttribute('data-fixed') === "true";
-        total += isFixed ? (base * finishMult) : (base * typeMult * bedMult * finishMult);
-        weeks += parseFloat(cb.getAttribute('data-weeks'));
-      }
-
-      var minCost = Math.round((total * 0.9) / 500) * 500;
-      var maxCost = Math.round((total * 1.15) / 500) * 500;
-      var minWeeks = Math.max(1, Math.round(weeks * 0.85));
-      var maxWeeks = Math.max(2, Math.round(weeks * 1.2));
-
-      var typeText = document.getElementById('wiz-type').selectedOptions[0].text;
-      var bedText = document.getElementById('wiz-beds').selectedOptions[0].text;
-      var finishText = document.getElementById('wiz-finish-name').value;
-      var pc = document.getElementById('wiz-postcode').value.trim().toUpperCase();
-      var pcPart = pc ? " • Postcode: " + pc : "";
-
-      document.getElementById('wiz-final-price').innerText = "£" + minCost.toLocaleString('en-GB') + " – £" + maxCost.toLocaleString('en-GB');
-      document.getElementById('wiz-final-time').innerText = minWeeks + " – " + maxWeeks + " Weeks";
-      document.getElementById('wiz-summary-text').innerText = bedText + " " + typeText + " • " + finishText + " Finish" + pcPart;
-
-      goToStep(4);
-    }
-
-    function sendEstimateToForm() {
-      var price = document.getElementById('wiz-final-price').innerText;
-      var time = document.getElementById('wiz-final-time').innerText;
-      var summary = document.getElementById('wiz-summary-text').innerText;
-      var checked = document.querySelectorAll('.wiz-work:checked');
-      var worksArr = [];
-      for (var i = 0; i < checked.length; i++) {
-        worksArr.push(checked[i].parentElement.innerText.trim());
-      }
-
-      var msgBox = document.querySelector('#quote-form textarea[name="message"]');
-      if (msgBox) {
-        msgBox.value = "Hello Asta Property Maintenance,\n\nI used your online Refurbishment Estimator:\n• Details: " + summary + "\n• Selected Works: " + worksArr.join(", ") + "\n• Guide Budget: " + price + "\n• Estimated Duration: " + time + "\n\nI would like to book a free site visit for an exact quote.";
-      }
-    }
-  </script>
-
 </section>
 <!-- /Refurbishment Estimator Section -->
+
 
 <!-- Projects Section -->
 <section id="projects" class="projects section">
@@ -746,80 +636,293 @@
   });
 </script>
 <script>
-  const stepTitles = {
-    1: "Step 1 of 4: Property Details",
-    2: "Step 2 of 4: Finish Specification",
-    3: "Step 3 of 4: Scope of Works",
-    4: "Step 4 of 4: Your Guide Estimate"
-  };
-
-  function goToStep(step) {
-    document.querySelectorAll('.wiz-step').forEach(el => el.classList.add('d-none'));
-    document.getElementById('step-' + step).classList.remove('d-none');
-    
-    const pct = step * 25;
-    document.getElementById('wiz-progress').style.width = pct + '%';
-    document.getElementById('wiz-percent').innerText = pct + '%';
-    document.getElementById('wiz-step-label').innerText = stepTitles[step];
-  }
-
-  function selectFinish(card, val, name) {
-    document.querySelectorAll('.finish-card').forEach(c => {
-      c.classList.remove('border-warning', 'border-2', 'bg-light');
-    });
-    card.classList.add('border-warning', 'border-2', 'bg-light');
-    document.getElementById('wiz-finish-val').value = val;
-    document.getElementById('wiz-finish-name').value = name;
-  }
-
-  function showEstimateResult() {
-    const typeMult = parseFloat(document.getElementById('wiz-type').value);
-    const bedMult = parseFloat(document.getElementById('wiz-beds').value);
-    const finishMult = parseFloat(document.getElementById('wiz-finish-val').value);
-    const checked = document.querySelectorAll('.wiz-work:checked');
-
-    if (checked.length === 0) {
-      alert("Please select at least one type of work.");
-      return;
+  var WORK_CATALOG = [
+    {
+      category: "Common works",
+      items: [
+        { id: "clearance", name: "House clearance", sub: "Full property waste & furniture removal", price: 450, unit: "load(s)", defaultQty: 1, scalable: false },
+        { id: "wallpaper", name: "Wallpaper stripping", sub: "Per room", price: 220, unit: "room(s)", defaultQty: 2, scalable: false },
+        { id: "skim", name: "Skim plastering", sub: "For existing surfaces (per room)", price: 550, unit: "room(s)", defaultQty: 2, scalable: false },
+        { id: "board", name: "New board or bond", sub: "New plasterboard or bonding plaster (per room)", price: 750, unit: "room(s)", defaultQty: 1, scalable: false },
+        { id: "decorate", name: "Whole house decoration", sub: "Includes wall filling & painting", price: 2400, unit: "property", defaultQty: 1, scalable: true },
+        { id: "flooring", name: "New carpets or flooring", sub: "Supply & fit per room", price: 480, unit: "room(s)", defaultQty: 3, scalable: false },
+        { id: "kitchen", name: "New kitchen supply and fit", sub: "Units, worktops, sink & installation", price: 6500, unit: "kitchen", defaultQty: 1, scalable: true },
+        { id: "bathroom", name: "New bathroom (full refit)", sub: "Suite, tiling, plumbing & flooring", price: 4500, unit: "bathroom(s)", defaultQty: 1, scalable: false },
+        { id: "garden", name: "Garden maintenance and clearance", sub: "Tidy up, hedge & overgrowth removal", price: 380, unit: "day(s)", defaultQty: 1, scalable: false },
+        { id: "deepclean", name: "Deep clean", sub: "End-of-works builders & sparkle clean", price: 280, unit: "property", defaultQty: 1, scalable: true }
+      ]
+    },
+    {
+      category: "Roof repairs & garden options",
+      items: [
+        { id: "roofrepair", name: "Roof repairs", sub: "General tile/ridge repointing & flashing", price: 650, unit: "job", defaultQty: 1, scalable: false },
+        { id: "feltpatch", name: "Small felt roof patch", sub: "Garage or bay window flat roof repair", price: 350, unit: "patch", defaultQty: 1, scalable: false },
+        { id: "patio", name: "Driveway, patio or decking", sub: "New paving, slabs or timber deck", price: 3200, unit: "area", defaultQty: 1, scalable: false },
+        { id: "fencing", name: "Fencing installation", sub: "Timber panels & concrete posts (per bay)", price: 140, unit: "panel(s)", defaultQty: 6, scalable: false }
+      ]
+    },
+    {
+      category: "Preparation & finishes",
+      items: [
+        { id: "stripout", name: "Strip-out for works", sub: "Removing old kitchen, bathroom or units", price: 600, unit: "skip load", defaultQty: 1, scalable: false },
+        { id: "patchplaster", name: "Patch plastering", sub: "Localised wall & ceiling repairs", price: 250, unit: "area(s)", defaultQty: 2, scalable: false },
+        { id: "ceiling", name: "Ceiling overboarding", sub: "Overboard & skim per room", price: 480, unit: "room(s)", defaultQty: 1, scalable: false },
+        { id: "skiphire", name: "Skip hire", sub: "8-yard builders skip permit & collection", price: 320, unit: "skip(s)", defaultQty: 1, scalable: false },
+        { id: "mould", name: "Mould treatment & stain blocking", sub: "Anti-fungal wash & damp seal", price: 260, unit: "room(s)", defaultQty: 1, scalable: false }
+      ]
+    },
+    {
+      category: "Joinery & glazing",
+      items: [
+        { id: "intdoor", name: "Internal door supply and fit", sub: "Includes handles & hinges", price: 190, unit: "door(s)", defaultQty: 4, scalable: false },
+        { id: "skirting", name: "Skirting boards & architrave", sub: "Supply & fit per room", price: 210, unit: "room(s)", defaultQty: 2, scalable: false },
+        { id: "extdoor", name: "External composite / uPVC door", sub: "Supply & installation", price: 1150, unit: "door(s)", defaultQty: 1, scalable: false },
+        { id: "windows", name: "Full window replacement", sub: "Double glazed uPVC units", price: 520, unit: "window(s)", defaultQty: 4, scalable: false },
+        { id: "locks", name: "Lock replacement", sub: "Euro cylinder / mortice upgrade", price: 95, unit: "lock(s)", defaultQty: 2, scalable: false }
+      ]
+    },
+    {
+      category: "Plumbing & electrics",
+      items: [
+        { id: "rewire", name: "Full electrical rewire", sub: "Complete property rewire & consumer unit", price: 3800, unit: "property", defaultQty: 1, scalable: true },
+        { id: "eicr", name: "Electrical testing (EICR)", sub: "Landlord / buyer safety certificate", price: 180, unit: "certificate", defaultQty: 1, scalable: false },
+        { id: "sockets", name: "Socket / light fitting replacement", sub: "Upgrading faceplates or spotlights", price: 45, unit: "point(s)", defaultQty: 6, scalable: false },
+        { id: "boiler", name: "Boiler replacement", sub: "New combi boiler supply & Gas Safe fit", price: 2600, unit: "boiler", defaultQty: 1, scalable: false },
+        { id: "radiator", name: "Radiator replacement", sub: "Supply & fit new convector radiator", price: 240, unit: "radiator(s)", defaultQty: 3, scalable: false },
+        { id: "gassafety", name: "Gas safety check & boiler service", sub: "CP12 certificate & annual service", price: 95, unit: "check", defaultQty: 1, scalable: false }
+      ]
     }
+  ];
 
-    let total = 0;
-    let weeks = 0;
-    checked.forEach(cb => {
-      const base = parseFloat(cb.value);
-      const isFixed = cb.dataset.fixed === "true";
-      total += isFixed ? (base * finishMult) : (base * typeMult * bedMult * finishMult);
-      weeks += parseFloat(cb.dataset.weeks);
+  var selectedWorks = {};
+  function renderCatalog() {
+    var container = document.getElementById('work-categories-list');
+    if (!container) return;
+    container.innerHTML = '';
+
+    WORK_CATALOG.forEach(function(cat) {
+      var section = document.createElement('div');
+      section.className = 'mb-4';
+
+      var header = document.createElement('div');
+      header.className = 'd-flex justify-content-between align-items-center py-2 border-bottom mb-3';
+      header.style.cursor = 'pointer';
+      header.innerHTML = '<span class="fw-bold" style="color:#364d59;">▾ ' + cat.category + '</span><span class="small text-muted">' + cat.items.length + ' items</span>';
+
+      var grid = document.createElement('div');
+      grid.className = 'row g-2';
+      header.onclick = function() { grid.classList.toggle('d-none'); };
+
+      cat.items.forEach(function(item) {
+        var col = document.createElement('div');
+        col.className = 'col-md-6 work-item-card';
+        col.setAttribute('data-name', (item.name + ' ' + item.sub).toLowerCase());
+
+        var label = document.createElement('label');
+        label.className = 'border rounded-3 p-3 d-flex align-items-start gap-3 w-100 h-100';
+        label.style.cursor = 'pointer';
+
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'form-check-input mt-1';
+        cb.style.minWidth = '18px';
+        cb.style.minHeight = '18px';
+        cb.checked = !!selectedWorks[item.id];
+
+        cb.onchange = function() {
+          if (cb.checked) {
+            selectedWorks[item.id] = { item: item, qty: item.defaultQty };
+            label.style.borderColor = '#feb900';
+            label.style.backgroundColor = '#fdfbf7';
+          } else {
+            delete selectedWorks[item.id];
+            label.style.borderColor = '';
+            label.style.backgroundColor = '';
+          }
+          document.getElementById('chosen-counter').innerText = Object.keys(selectedWorks).length + ' chosen manually';
+        };
+
+        var textWrap = document.createElement('div');
+        var titleDiv = document.createElement('div');
+        titleDiv.className = 'fw-semibold';
+        titleDiv.style.color = '#364d59';
+        titleDiv.innerText = item.name;
+        textWrap.appendChild(titleDiv);
+
+        if (item.sub) {
+          var subDiv = document.createElement('div');
+          subDiv.className = 'small text-muted';
+          subDiv.innerText = item.sub;
+          textWrap.appendChild(subDiv);
+        }
+
+        label.appendChild(cb);
+        label.appendChild(textWrap);
+        col.appendChild(label);
+        grid.appendChild(col);
+      });
+
+      section.appendChild(header);
+      section.appendChild(grid);
+      container.appendChild(section);
     });
-
-    const minCost = Math.round((total * 0.9) / 500) * 500;
-    const maxCost = Math.round((total * 1.15) / 500) * 500;
-    const minWeeks = Math.max(1, Math.round(weeks * 0.85));
-    const maxWeeks = Math.max(2, Math.round(weeks * 1.2));
-
-    const typeText = document.getElementById('wiz-type').selectedOptions[0].text;
-    const bedText = document.getElementById('wiz-beds').selectedOptions[0].text;
-    const finishText = document.getElementById('wiz-finish-name').value;
-
-    document.getElementById('wiz-final-price').innerText = `£${minCost.toLocaleString('en-GB')} – £${maxCost.toLocaleString('en-GB')}`;
-    document.getElementById('wiz-final-time').innerText = `${minWeeks} – ${maxWeeks} Weeks`;
-    document.getElementById('wiz-summary-text').innerText = `${bedText} ${typeText} • ${finishText} Finish • ${checked.length} work package(s) selected`;
-
-    goToStep(4);
   }
 
-  function sendEstimateToForm() {
-    const price = document.getElementById('wiz-final-price').innerText;
-    const time = document.getElementById('wiz-final-time').innerText;
-    const summary = document.getElementById('wiz-summary-text').innerText;
-    const works = Array.from(document.querySelectorAll('.wiz-work:checked'))
-                       .map(cb => cb.parentElement.innerText.trim())
-                       .join(', ');
+  function filterWorks() {
+    var q = document.getElementById('work-search').value.toLowerCase().trim();
+    document.querySelectorAll('.work-item-card').forEach(function(card) {
+      card.classList.toggle('d-none', card.getAttribute('data-name').indexOf(q) === -1);
+    });
+  }
 
-    const msgBox = document.querySelector('#quote-form textarea[name="message"]');
+  function verifyArea() {
+    var pc = document.getElementById('p-postcode').value.trim().toUpperCase();
+    var msg = document.getElementById('p-area-msg');
+    if (!pc) { msg.innerText = ''; return; }
+    var ok = ['NG', 'S', 'DE', 'DN', 'LN', 'LE'].some(function(p) { return pc.startsWith(p); });
+    msg.className = ok ? 'd-block mt-1 fw-semibold text-success' : 'd-block mt-1 fw-semibold text-warning';
+    msg.innerText = ok ? '✓ Covered by our Shirebrook team (Free site visit available).' : 'Outside standard East Midlands radius — contact us for larger projects.';
+  }
+
+  function navStep(step) {
+    if (step === 3) { buildQuantitiesStep(); return; }
+    if (step === 4) { generateFinalEstimate(); return; }
+    showPane(step);
+  }
+
+  function showPane(step) {
+    for (var s = 1; s <= 4; s++) {
+      document.getElementById('pane-' + s).classList.add('d-none');
+      var badge = document.getElementById('badge-' + s);
+      var label = document.getElementById('label-' + s);
+      if (s < step) {
+        badge.style.background = '#364d59';
+        badge.style.color = '#fff';
+        badge.innerText = '✓';
+        label.className = 'fw-semibold';
+        label.style.color = '#364d59';
+      } else if (s === step) {
+        badge.style.background = '#feb900';
+        badge.style.color = '#fff';
+        badge.innerText = s;
+        label.className = 'fw-bold';
+        label.style.color = '#364d59';
+      } else {
+        badge.style.background = '#fff';
+        badge.style.color = '#6c757d';
+        badge.innerText = s;
+        label.className = 'fw-semibold text-muted';
+      }
+    }
+    document.getElementById('pane-' + step).classList.remove('d-none');
+  }
+
+  function buildQuantitiesStep() {
+    var keys = Object.keys(selectedWorks);
+    if (keys.length === 0) { alert('Please select at least one item of work first.'); return; }
+    var list = document.getElementById('quantities-list');
+    list.innerHTML = '';
+
+    keys.forEach(function(key) {
+      var entry = selectedWorks[key];
+      var row = document.createElement('div');
+      row.className = 'd-flex flex-wrap justify-content-between align-items-center border rounded-3 p-3 mb-2 gap-2';
+
+      var info = document.createElement('div');
+      info.innerHTML = '<div class="fw-bold" style="color:#364d59;">' + entry.item.name + '</div><div class="small text-muted">Unit: ' + entry.item.unit + '</div>';
+
+      var controls = document.createElement('div');
+      controls.className = 'd-flex align-items-center gap-2';
+
+      var btnM = document.createElement('button');
+      btnM.type = 'button';
+      btnM.className = 'btn btn-sm btn-outline-secondary fw-bold';
+      btnM.style.width = '32px';
+      btnM.innerText = '−';
+
+      var qtySpan = document.createElement('span');
+      qtySpan.className = 'fw-bold px-2';
+      qtySpan.innerText = entry.qty;
+
+      var btnP = document.createElement('button');
+      btnP.type = 'button';
+      btnP.className = 'btn btn-sm btn-outline-secondary fw-bold';
+      btnP.style.width = '32px';
+      btnP.innerText = '+';
+
+      btnM.onclick = function() { if (entry.qty > 1) { entry.qty--; qtySpan.innerText = entry.qty; } };
+      btnP.onclick = function() { entry.qty++; qtySpan.innerText = entry.qty; };
+
+      controls.appendChild(btnM);
+      controls.appendChild(qtySpan);
+      controls.appendChild(btnP);
+      row.appendChild(info);
+      row.appendChild(controls);
+      list.appendChild(row);
+    });
+    showPane(3);
+  }
+
+  function generateFinalEstimate() {
+    var keys = Object.keys(selectedWorks);
+    if (keys.length === 0) { alert('Please select at least one item of work first.'); return; }
+    var typeMult = parseFloat(document.getElementById('p-type').value);
+    var bedMult = parseFloat(document.getElementById('p-beds').value);
+    var finishMult = parseFloat(document.getElementById('p-finish').value);
+
+    var tbody = document.getElementById('breakdown-body');
+    tbody.innerHTML = '';
+    var grandTotal = 0;
+
+    keys.forEach(function(key) {
+      var entry = selectedWorks[key];
+      var mult = entry.item.scalable ? (typeMult * bedMult * finishMult) : finishMult;
+      var itemCost = Math.round((entry.item.price * entry.qty * mult) / 50) * 50;
+      var low = Math.round((itemCost * 0.9) / 50) * 50;
+      var high = Math.round((itemCost * 1.15) / 50) * 50;
+      grandTotal += itemCost;
+
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.innerText = entry.item.name; td1.className = 'fw-bold';
+      var td2 = document.createElement('td'); td2.innerText = entry.qty + ' ' + entry.item.unit; td2.className = 'text-center';
+      var td3 = document.createElement('td'); td3.innerText = '£' + low.toLocaleString('en-GB') + ' – £' + high.toLocaleString('en-GB'); td3.className = 'text-end fw-semibold';
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+      tbody.appendChild(tr);
+    });
+
+    var totalLow = Math.round((grandTotal * 0.9) / 250) * 250;
+    var totalHigh = Math.round((grandTotal * 1.15) / 250) * 250;
+    var weeksMin = Math.max(1, Math.round(grandTotal / 4500));
+    var weeksMax = Math.max(2, Math.round(grandTotal / 3200));
+
+    var propSummary = document.getElementById('p-beds').selectedOptions[0].text + ' ' + document.getElementById('p-type').selectedOptions[0].text + ' • ' + document.getElementById('p-finish').selectedOptions[0].text;
+    var pc = document.getElementById('p-postcode').value.trim().toUpperCase();
+    if (pc) propSummary += ' • Postcode: ' + pc;
+
+    document.getElementById('final-range').innerText = '£' + totalLow.toLocaleString('en-GB') + ' – £' + totalHigh.toLocaleString('en-GB');
+    document.getElementById('final-meta').innerText = propSummary;
+    document.getElementById('final-duration').innerText = 'Est. ' + weeksMin + ' – ' + weeksMax + ' Weeks';
+    showPane(4);
+  }
+
+  function transferToQuoteForm() {
+    var range = document.getElementById('final-range').innerText;
+    var meta = document.getElementById('final-meta').innerText;
+    var notes = document.getElementById('p-notes').value.trim();
+    var lines = Object.keys(selectedWorks).map(function(k) {
+      var e = selectedWorks[k];
+      return '- ' + e.item.name + ' (' + e.qty + ' ' + e.item.unit + ')';
+    });
+    var msgBox = document.querySelector('#quote-form textarea[name="message"]');
     if (msgBox) {
-      msgBox.value = `Hello Asta Property Maintenance,\n\nI used your online Refurbishment Estimator:\n• Property: ${summary}\n• Selected Works: ${works}\n• Guide Budget: ${price}\n• Estimated Duration: ${time}\n\nI would like to book a free site visit for an exact quote.`;
+      msgBox.value = "Hello Asta Property Maintenance LTD,\n\nI used your Refurbishment Estimator:\nProperty: " + meta + "\nGuide Budget: " + range + "\n" + (notes ? "Notes: " + notes + "\n" : "") + "Selected Works:\n" + lines.join("\n") + "\n\nPlease contact me to arrange a free site visit.";
     }
+  }
+
+  renderCatalog();
+</script>
+
+
 </body>
 
 </html>
