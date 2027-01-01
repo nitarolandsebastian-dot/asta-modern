@@ -825,6 +825,15 @@
       }
     }
     document.getElementById('pane-' + step).classList.remove('d-none');
+
+    var estSection = document.getElementById('estimator');
+    if (estSection) {
+      var topPos = estSection.getBoundingClientRect().top + window.pageYOffset - 90;
+      window.scrollTo({ top: topPos, behavior: 'smooth' });
+    }
+  }
+
+    document.getElementById('pane-' + step).classList.remove('d-none');
   }
 
   function buildQuantitiesStep() {
