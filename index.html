@@ -818,17 +818,17 @@
       info.innerHTML = '<div class="fw-bold" style="color:#364d59;">' + entry.item.name + '</div><div class="small text-muted">Unit: ' + entry.item.unit + '</div>';
       var controls = document.createElement('div');
       controls.className = 'd-flex align-items-center gap-2';
-      var btnM = document.createElement('button'); btnM.type = 'button'; btnM.className = 'btn btn-sm btn-outline-secondary fw-bold'; btnM.style.width = '32px'; btnM.innerText = '−';
-      var qtySpan = document.createElement('span'); qtySpan.className = 'fw-bold px-2'; qtySpan.innerText = entry.qty;
-      var btnP = document.createElement('button'); btnP.type = 'button'; btnP.className = 'btn btn-sm btn-outline-secondary fw-bold'; btnP.style.width = '32px'; btnP.innerText = '+';
-      btnM.onclick = function() { if (entry.qty > 1) { entry.qty--; qtySpan.innerText = entry.qty; } };
-      btnP.onclick = function() { entry.qty++; qtySpan.innerText = entry.qty; };
-      controls.appendChild(btnM); controls.appendChild(qtySpan); controls.appendChild(btnP);
-      row.appendChild(info); row.appendChild(controls);
-      list.appendChild(row);
-    });
-    showPane(3);
-  }
+      if (entry.item.fixedQty) {
+        controls.innerHTML = '<span class="badge bg-light text-dark border px-3 py-2">1 ' + entry.item.unit + '</span>';
+      } else {
+        var btnM = document.createElement('button'); btnM.type = 'button'; btnM.className = 'btn btn-sm btn-outline-secondary fw-bold'; btnM.style.width = '32px'; btnM.innerText = '−';
+        var qtySpan = document.createElement('span'); qtySpan.className = 'fw-bold px-2'; qtySpan.innerText = entry.qty;
+        var btnP = document.createElement('button'); btnP.type = 'button'; btnP.className = 'btn btn-sm btn-outline-secondary fw-bold'; btnP.style.width = '32px'; btnP.innerText = '+';
+        btnM.onclick = function() { if (entry.qty > 1) { entry.qty--; qtySpan.innerText = entry.qty; } };
+        btnP.onclick = function() { entry.qty++; qtySpan.innerText = entry.qty; };
+        controls.appendChild(btnM); controls.appendChild(qtySpan); controls.appendChild(btnP);
+      }
+
 
   function generateFinalEstimate() {
     var keys = Object.keys(selectedWorks);
