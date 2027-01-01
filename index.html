@@ -56,6 +56,7 @@
         <li><a href="#hero" class="active">Home</a></li>
         <li><a href="#about">About us</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#estimator">Cost Estimator</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -210,6 +211,99 @@
     </div>
   </div>
 </section><!-- /Services Section -->
+  <!-- Refurbishment Estimator Section -->
+<section id="estimator" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Refurbishment Estimator</h2>
+    <p>Get a rough cost for the work before you make an offer on a property in the East Midlands.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="bg-white p-4 p-md-5 rounded shadow-sm">
+          
+          <div class="row gy-3">
+            <!-- Property Size -->
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Property Size</label>
+              <select id="est-size" class="form-select">
+                <option value="1">1-2 Bed Flat / Terraced</option>
+                <option value="1.3" selected>3 Bed Semi-Detached</option>
+                <option value="1.7">4+ Bed Detached House</option>
+              </select>
+            </div>
+
+            <!-- Finish Level -->
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Finish Level</label>
+              <select id="est-finish" class="form-select">
+                <option value="1">Standard (Rental / Refresh)</option>
+                <option value="1.25" selected>Modern (Homeowner Standard)</option>
+                <option value="1.6">High-End / Bespoke</option>
+              </select>
+            </div>
+
+            <!-- Work Checkboxes -->
+            <div class="col-12 mt-4">
+              <label class="form-label fw-bold mb-2">Select Planned Works:</label>
+              <div class="row gy-2">
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input est-work" type="checkbox" value="6500" id="w-kitchen" checked>
+                    <label class="form-check-label" for="w-kitchen">New Kitchen Installation</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input est-work" type="checkbox" value="4500" id="w-bath" checked>
+                    <label class="form-check-label" for="w-bath">Full Bathroom Refit</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input est-work" type="checkbox" value="3500" id="w-rewire">
+                    <label class="form-check-label" for="w-rewire">Full Electrical Rewire</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input est-work" type="checkbox" value="4000" id="w-heating">
+                    <label class="form-check-label" for="w-heating">Central Heating &amp; Boiler</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input est-work" type="checkbox" value="3000" id="w-plaster">
+                    <label class="form-check-label" for="w-plaster">Plastering &amp; Decorating</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input est-work" type="checkbox" value="28000" id="w-loft">
+                    <label class="form-check-label" for="w-loft">Loft / Garage Conversion</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Box -->
+          <div class="mt-4 p-4 rounded text-center" style="background-color: #f8f9fa; border-left: 5px solid #feb900;">
+            <span class="text-uppercase text-muted small fw-bold">Estimated Guide Price (UK East Midlands)</span>
+            <h3 id="est-result" class="my-2 fw-bold" style="color: #212529; font-size: 28px;">£14,500 – £18,000</h3>
+            <p class="small text-muted mb-3">*Rough guide only (labour &amp; standard materials). Exact quote requires a free site visit.</p>
+            <a href="#get-started" onclick="fillQuoteWithEstimate()" class="btn" style="background: #feb900; color: #ffffff; font-weight: 600; padding: 10px 25px;">
+              Lock In Exact Quote
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /Refurbishment Estimator Section -->
 
 <!-- Projects Section -->
 <section id="projects" class="projects section">
@@ -464,6 +558,54 @@
     }
   });
 </script>
+<script>
+  function calculateEstimate() {
+    const sizeMultiplier = parseFloat(document.getElementById('est-size').value);
+    const finishMultiplier = parseFloat(document.getElementById('est-finish').value);
+    const checkboxes = document.querySelectorAll('.est-work:checked');
+    
+    let baseTotal = 0;
+    checkboxes.forEach(cb => {
+      if (cb.id === 'w-loft') {
+        baseTotal += parseFloat(cb.value) * finishMultiplier;
+      } else {
+        baseTotal += parseFloat(cb.value) * sizeMultiplier * finishMultiplier;
+      }
+    });
+
+    if (baseTotal === 0) {
+      document.getElementById('est-result').innerText = "£0 (Select at least one option)";
+      return;
+    }
+
+    const minEst = Math.round((baseTotal * 0.9) / 500) * 500;
+    const maxEst = Math.round((baseTotal * 1.15) / 500) * 500;
+
+    document.getElementById('est-result').innerText = 
+      "£" + minEst.toLocaleString('en-GB') + " – £" + maxEst.toLocaleString('en-GB');
+  }
+
+  function fillQuoteWithEstimate() {
+    const estimateText = document.getElementById('est-result').innerText;
+    const sizeText = document.getElementById('est-size').selectedOptions[0].text;
+    const finishText = document.getElementById('est-finish').selectedOptions[0].text;
+    const works = Array.from(document.querySelectorAll('.est-work:checked'))
+                       .map(cb => cb.nextElementSibling.innerText)
+                       .join(', ');
+
+    const messageBox = document.querySelector('#quote-form textarea[name="message"]');
+    if (messageBox) {
+      messageBox.value = `Hi, I used your Refurbishment Estimator before making an offer:\n- Property: ${sizeText}\n- Finish: ${finishText}\n- Works: ${works}\n- Rough Estimate: ${estimateText}\n\nPlease contact me for an exact quote.`;
+    }
+  }
+
+  document.getElementById('est-size').addEventListener('change', calculateEstimate);
+  document.getElementById('est-finish').addEventListener('change', calculateEstimate);
+  document.querySelectorAll('.est-work').forEach(cb => cb.addEventListener('change', calculateEstimate));
+
+  calculateEstimate();
+</script>
+
 
 </body>
 
