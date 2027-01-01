@@ -640,56 +640,66 @@
     {
       category: "Common works",
       items: [
-        { id: "clearance", name: "House clearance", sub: "Full property waste & furniture removal", price: 450, unit: "load(s)", defaultQty: 1, scalable: false },
-        { id: "wallpaper", name: "Wallpaper stripping", sub: "Per room", price: 220, unit: "room(s)", defaultQty: 2, scalable: false },
-        { id: "skim", name: "Skim plastering", sub: "For existing surfaces (per room)", price: 550, unit: "room(s)", defaultQty: 2, scalable: false },
-        { id: "board", name: "New board or bond", sub: "New plasterboard or bonding plaster (per room)", price: 750, unit: "room(s)", defaultQty: 1, scalable: false },
-        { id: "decorate", name: "Whole house decoration", sub: "Includes wall filling & painting", price: 2400, unit: "property", defaultQty: 1, scalable: true },
-        { id: "flooring", name: "New carpets or flooring", sub: "Supply & fit per room", price: 480, unit: "room(s)", defaultQty: 3, scalable: false },
-        { id: "kitchen", name: "New kitchen supply and fit", sub: "Units, worktops, sink & installation", price: 6500, unit: "kitchen", defaultQty: 1, scalable: true },
-        { id: "bathroom", name: "New bathroom (full refit)", sub: "Suite, tiling, plumbing & flooring", price: 4500, unit: "bathroom(s)", defaultQty: 1, scalable: false },
-        { id: "garden", name: "Garden maintenance and clearance", sub: "Tidy up, hedge & overgrowth removal", price: 380, unit: "day(s)", defaultQty: 1, scalable: false },
-        { id: "deepclean", name: "Deep clean", sub: "End-of-works builders & sparkle clean", price: 280, unit: "property", defaultQty: 1, scalable: true }
+        { id: "clearance", name: "House clearance", sub: "Full property waste & furniture removal", price: 500, unit: "load(s)", defaultQty: 1, scalable: false },
+        { id: "wallpaper", name: "Wallpaper stripping", sub: "Per room", price: 240, unit: "room(s)", defaultQty: 2, scalable: false },
+        { id: "skim", name: "Skim plastering", sub: "Walls & ceiling skim per room", price: 550, unit: "room(s)", defaultQty: 2, scalable: false },
+        { id: "board", name: "New board or full replaster", sub: "Plasterboard & skim per room", price: 950, unit: "room(s)", defaultQty: 1, scalable: false },
+        { id: "decorate", name: "Whole house decoration", sub: "Includes wall prep, filling & painting", price: 2800, unit: "property", defaultQty: 1, scalable: true },
+        { id: "flooring", name: "New carpets or laminate/LVT flooring", sub: "Supply & fit per room", price: 550, unit: "room(s)", defaultQty: 3, scalable: false },
+        { id: "kitchen", name: "New kitchen supply and fit", sub: "Units, worktops, sink & installation", price: 8500, unit: "kitchen", defaultQty: 1, scalable: true },
+        { id: "bathroom", name: "New bathroom (full refit)", sub: "Suite, tiling, plumbing & flooring", price: 5800, unit: "bathroom(s)", defaultQty: 1, scalable: false },
+        { id: "garden", name: "Garden maintenance and clearance", sub: "Tidy up, hedge & overgrowth removal", price: 420, unit: "day(s)", defaultQty: 1, scalable: false },
+        { id: "deepclean", name: "Deep clean", sub: "End-of-works builders & sparkle clean", price: 320, unit: "property", defaultQty: 1, scalable: true }
+      ]
+    },
+    {
+      category: "Conversions & extensions",
+      items: [
+        { id: "garageconv", name: "Garage conversion (single garage)", sub: "Insulation, front wall/window, electrics & plastering", price: 11500, unit: "garage", defaultQty: 1, scalable: false },
+        { id: "loftvelux", name: "Loft conversion (Velux / rooflight)", sub: "Structural floor, staircase, insulation & electrics", price: 26000, unit: "loft", defaultQty: 1, scalable: false },
+        { id: "loftdormer", name: "Loft conversion (Dormer)", sub: "Full rear dormer, staircase, electrics & plastering", price: 36000, unit: "loft", defaultQty: 1, scalable: false },
+        { id: "extension", name: "Single-storey rear extension (approx. 15m²)", sub: "Shell, roof, windows, plastering & first/second fix", price: 32000, unit: "extension", defaultQty: 1, scalable: false },
+        { id: "rsjwall", name: "Load-bearing wall removal (RSJ steel)", sub: "Open-plan knock-through, steel beam & making good", price: 2400, unit: "wall(s)", defaultQty: 1, scalable: false }
       ]
     },
     {
       category: "Roof repairs & garden options",
       items: [
-        { id: "roofrepair", name: "Roof repairs", sub: "General tile/ridge repointing & flashing", price: 650, unit: "job", defaultQty: 1, scalable: false },
-        { id: "feltpatch", name: "Small felt roof patch", sub: "Garage or bay window flat roof repair", price: 350, unit: "patch", defaultQty: 1, scalable: false },
-        { id: "patio", name: "Driveway, patio or decking", sub: "New paving, slabs or timber deck", price: 3200, unit: "area", defaultQty: 1, scalable: false },
-        { id: "fencing", name: "Fencing installation", sub: "Timber panels & concrete posts (per bay)", price: 140, unit: "panel(s)", defaultQty: 6, scalable: false }
+        { id: "roofrepair", name: "Roof repairs", sub: "Tile replacement, ridge repointing & flashing", price: 750, unit: "job", defaultQty: 1, scalable: false },
+        { id: "feltpatch", name: "Flat roof / felt repair", sub: "Garage or bay window roof repair", price: 450, unit: "patch", defaultQty: 1, scalable: false },
+        { id: "patio", name: "Driveway, patio or decking", sub: "New block paving, slabs or timber deck", price: 3800, unit: "area", defaultQty: 1, scalable: false },
+        { id: "fencing", name: "Fencing installation", sub: "Closeboard/lap panels & concrete posts", price: 155, unit: "bay(s)", defaultQty: 6, scalable: false }
       ]
     },
     {
       category: "Preparation & finishes",
       items: [
-        { id: "stripout", name: "Strip-out for works", sub: "Removing old kitchen, bathroom or units", price: 600, unit: "skip load", defaultQty: 1, scalable: false },
-        { id: "patchplaster", name: "Patch plastering", sub: "Localised wall & ceiling repairs", price: 250, unit: "area(s)", defaultQty: 2, scalable: false },
-        { id: "ceiling", name: "Ceiling overboarding", sub: "Overboard & skim per room", price: 480, unit: "room(s)", defaultQty: 1, scalable: false },
-        { id: "skiphire", name: "Skip hire", sub: "8-yard builders skip permit & collection", price: 320, unit: "skip(s)", defaultQty: 1, scalable: false },
-        { id: "mould", name: "Mould treatment & stain blocking", sub: "Anti-fungal wash & damp seal", price: 260, unit: "room(s)", defaultQty: 1, scalable: false }
+        { id: "stripout", name: "Strip-out for works", sub: "Removing old kitchen, bathroom or units", price: 650, unit: "room/load", defaultQty: 1, scalable: false },
+        { id: "patchplaster", name: "Patch plastering", sub: "Localised wall & ceiling repairs", price: 280, unit: "area(s)", defaultQty: 2, scalable: false },
+        { id: "ceiling", name: "Ceiling overboarding & skim", sub: "Board over Artex/cracked ceiling & skim", price: 520, unit: "room(s)", defaultQty: 1, scalable: false },
+        { id: "skiphire", name: "Skip hire (8-yard builders skip)", sub: "Delivery, permit & waste collection", price: 340, unit: "skip(s)", defaultQty: 1, scalable: false },
+        { id: "mould", name: "Mould treatment & stain blocking", sub: "Anti-fungal wash & damp seal", price: 280, unit: "room(s)", defaultQty: 1, scalable: false }
       ]
     },
     {
       category: "Joinery & glazing",
       items: [
-        { id: "intdoor", name: "Internal door supply and fit", sub: "Includes handles & hinges", price: 190, unit: "door(s)", defaultQty: 4, scalable: false },
-        { id: "skirting", name: "Skirting boards & architrave", sub: "Supply & fit per room", price: 210, unit: "room(s)", defaultQty: 2, scalable: false },
-        { id: "extdoor", name: "External composite / uPVC door", sub: "Supply & installation", price: 1150, unit: "door(s)", defaultQty: 1, scalable: false },
-        { id: "windows", name: "Full window replacement", sub: "Double glazed uPVC units", price: 520, unit: "window(s)", defaultQty: 4, scalable: false },
-        { id: "locks", name: "Lock replacement", sub: "Euro cylinder / mortice upgrade", price: 95, unit: "lock(s)", defaultQty: 2, scalable: false }
+        { id: "intdoor", name: "Internal door supply and fit", sub: "Oak/white moulded door, handles & hinges", price: 220, unit: "door(s)", defaultQty: 4, scalable: false },
+        { id: "skirting", name: "Skirting boards & architrave", sub: "MDF/softwood supply & fit per room", price: 240, unit: "room(s)", defaultQty: 2, scalable: false },
+        { id: "extdoor", name: "External composite / uPVC door", sub: "Supply & FENSA-compliant installation", price: 1250, unit: "door(s)", defaultQty: 1, scalable: false },
+        { id: "windows", name: "Full window replacement", sub: "A-rated double glazed uPVC units", price: 580, unit: "window(s)", defaultQty: 4, scalable: false },
+        { id: "locks", name: "Lock replacement", sub: "Anti-snap Euro cylinder / mortice upgrade", price: 110, unit: "lock(s)", defaultQty: 2, scalable: false }
       ]
     },
     {
       category: "Plumbing & electrics",
       items: [
-        { id: "rewire", name: "Full electrical rewire", sub: "Complete property rewire & consumer unit", price: 3800, unit: "property", defaultQty: 1, scalable: true },
-        { id: "eicr", name: "Electrical testing (EICR)", sub: "Landlord / buyer safety certificate", price: 180, unit: "certificate", defaultQty: 1, scalable: false },
-        { id: "sockets", name: "Socket / light fitting replacement", sub: "Upgrading faceplates or spotlights", price: 45, unit: "point(s)", defaultQty: 6, scalable: false },
-        { id: "boiler", name: "Boiler replacement", sub: "New combi boiler supply & Gas Safe fit", price: 2600, unit: "boiler", defaultQty: 1, scalable: false },
-        { id: "radiator", name: "Radiator replacement", sub: "Supply & fit new convector radiator", price: 240, unit: "radiator(s)", defaultQty: 3, scalable: false },
-        { id: "gassafety", name: "Gas safety check & boiler service", sub: "CP12 certificate & annual service", price: 95, unit: "check", defaultQty: 1, scalable: false }
+        { id: "rewire", name: "Full electrical rewire", sub: "Complete rewire, 18th Ed. consumer unit & cert", price: 4200, unit: "property", defaultQty: 1, scalable: true },
+        { id: "eicr", name: "Electrical testing (EICR)", sub: "Landlord / homebuyer safety certificate", price: 190, unit: "certificate", defaultQty: 1, scalable: false },
+        { id: "sockets", name: "Socket / downlight replacement", sub: "Upgrading faceplates or LED spotlights", price: 55, unit: "point(s)", defaultQty: 6, scalable: false },
+        { id: "boiler", name: "Combi boiler replacement", sub: "Supply, system flush & Gas Safe installation", price: 2800, unit: "boiler", defaultQty: 1, scalable: false },
+        { id: "radiator", name: "Radiator replacement", sub: "Supply & fit Type 22 convector radiator + TRV", price: 270, unit: "radiator(s)", defaultQty: 3, scalable: false },
+        { id: "gassafety", name: "Gas safety check & boiler service", sub: "CP12 certificate & annual service", price: 100, unit: "check", defaultQty: 1, scalable: false }
       ]
     }
   ];
