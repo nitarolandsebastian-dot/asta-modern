@@ -828,6 +828,11 @@
         btnP.onclick = function() { entry.qty++; qtySpan.innerText = entry.qty; };
         controls.appendChild(btnM); controls.appendChild(qtySpan); controls.appendChild(btnP);
       }
+      row.appendChild(info); row.appendChild(controls);
+      list.appendChild(row);
+    });
+    showPane(3);
+  }
 
 
   function generateFinalEstimate() {
