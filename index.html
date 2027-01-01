@@ -257,6 +257,11 @@
                   <option value="1.75">5+ Bedrooms</option>
                 </select>
               </div>
+                         <div class="col-12">
+             <label class="form-label fw-semibold">Property Postcode <span class="text-muted fw-normal">(e.g. NG20, S40, NG1)</span></label>
+             <input type="text" id="wiz-postcode" class="form-control form-control-lg text-uppercase" placeholder="Enter postcode (e.g. NG18 2AA)" oninput="checkPostcode()">
+             <small id="postcode-msg" class="fw-semibold d-block mt-1"></small>
+           </div>
             </div>
             <div class="text-end">
               <button type="button" class="btn px-4 py-2 fw-bold text-white" style="background:#feb900;" onclick="goToStep(2)">Next Step →</button>
