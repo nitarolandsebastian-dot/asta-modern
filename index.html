@@ -377,6 +377,113 @@
       </div>
     </div>
   </div>
+    <script>
+    var wizStepTitles = {
+      1: "Step 1 of 4: Property Details",
+      2: "Step 2 of 4: Finish Specification",
+      3: "Step 3 of 4: Scope of Works",
+      4: "Step 4 of 4: Your Guide Estimate"
+    };
+
+    function checkPostcode() {
+      var raw = document.getElementById('wiz-postcode').value.trim().toUpperCase();
+      var msg = document.getElementById('postcode-msg');
+      if (!raw) {
+        msg.innerText = "";
+        return;
+      }
+      var localPrefixes = ['NG', 'S', 'DE', 'DN', 'LN', 'LE'];
+      var isLocal = localPrefixes.some(function(prefix) { return raw.startsWith(prefix); });
+      if (isLocal) {
+        msg.className = "fw-semibold d-block mt-1 text-success";
+        msg.innerText = "✓ Great news! Our Shirebrook-based team covers your area with free site visits.";
+      } else {
+        msg.className = "fw-semibold d-block mt-1 text-warning";
+        msg.innerText = "Note: We primarily cover East Midlands & South Yorkshire, but contact us for full-house projects.";
+      }
+    }
+
+    function goToStep(step) {
+      var steps = document.querySelectorAll('.wiz-step');
+      for (var i = 0; i < steps.length; i++) {
+        steps[i].classList.add('d-none');
+      }
+      var target = document.getElementById('step-' + step);
+      if (target) {
+        target.classList.remove('d-none');
+      }
+      var pct = step * 25;
+      document.getElementById('wiz-progress').style.width = pct + '%';
+      document.getElementById('wiz-percent').innerText = pct + '%';
+      document.getElementById('wiz-step-label').innerText = wizStepTitles[step];
+    }
+
+    function selectFinish(card, val, name) {
+      var cards = document.querySelectorAll('.finish-card');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('border-warning', 'border-2', 'bg-light');
+      }
+      card.classList.add('border-warning', 'border-2', 'bg-light');
+      document.getElementById('wiz-finish-val').value = val;
+      document.getElementById('wiz-finish-name').value = name;
+    }
+
+    function showEstimateResult() {
+      var typeMult = parseFloat(document.getElementById('wiz-type').value);
+      var bedMult = parseFloat(document.getElementById('wiz-beds').value);
+      var finishMult = parseFloat(document.getElementById('wiz-finish-val').value);
+      var checked = document.querySelectorAll('.wiz-work:checked');
+
+      if (checked.length === 0) {
+        alert("Please select at least one type of work.");
+        return;
+      }
+
+      var total = 0;
+      var weeks = 0;
+      for (var i = 0; i < checked.length; i++) {
+        var cb = checked[i];
+        var base = parseFloat(cb.value);
+        var isFixed = cb.getAttribute('data-fixed') === "true";
+        total += isFixed ? (base * finishMult) : (base * typeMult * bedMult * finishMult);
+        weeks += parseFloat(cb.getAttribute('data-weeks'));
+      }
+
+      var minCost = Math.round((total * 0.9) / 500) * 500;
+      var maxCost = Math.round((total * 1.15) / 500) * 500;
+      var minWeeks = Math.max(1, Math.round(weeks * 0.85));
+      var maxWeeks = Math.max(2, Math.round(weeks * 1.2));
+
+      var typeText = document.getElementById('wiz-type').selectedOptions[0].text;
+      var bedText = document.getElementById('wiz-beds').selectedOptions[0].text;
+      var finishText = document.getElementById('wiz-finish-name').value;
+      var pc = document.getElementById('wiz-postcode').value.trim().toUpperCase();
+      var pcPart = pc ? " • Postcode: " + pc : "";
+
+      document.getElementById('wiz-final-price').innerText = "£" + minCost.toLocaleString('en-GB') + " – £" + maxCost.toLocaleString('en-GB');
+      document.getElementById('wiz-final-time').innerText = minWeeks + " – " + maxWeeks + " Weeks";
+      document.getElementById('wiz-summary-text').innerText = bedText + " " + typeText + " • " + finishText + " Finish" + pcPart;
+
+      goToStep(4);
+    }
+
+    function sendEstimateToForm() {
+      var price = document.getElementById('wiz-final-price').innerText;
+      var time = document.getElementById('wiz-final-time').innerText;
+      var summary = document.getElementById('wiz-summary-text').innerText;
+      var checked = document.querySelectorAll('.wiz-work:checked');
+      var worksArr = [];
+      for (var i = 0; i < checked.length; i++) {
+        worksArr.push(checked[i].parentElement.innerText.trim());
+      }
+
+      var msgBox = document.querySelector('#quote-form textarea[name="message"]');
+      if (msgBox) {
+        msgBox.value = "Hello Asta Property Maintenance,\n\nI used your online Refurbishment Estimator:\n• Details: " + summary + "\n• Selected Works: " + worksArr.join(", ") + "\n• Guide Budget: " + price + "\n• Estimated Duration: " + time + "\n\nI would like to book a free site visit for an exact quote.";
+      }
+    }
+  </script>
+
 </section>
 <!-- /Refurbishment Estimator Section -->
 
