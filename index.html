@@ -54,17 +54,19 @@
   <h1 class="sitename" style="font-size: 20px; margin: 0;">Asta Property Maintenance LTD</h1><span>.</span>
 </a>
 
-    <nav id="navmenu" class="navmenu">
+        <nav id="navmenu" class="navmenu">
       <ul>
         <li><a href="#hero" class="active">Home</a></li>
         <li><a href="#about">About us</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#estimator">Cost Estimator</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#get-started">Free Quote</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </nav>
+
   </div>
 </header>
 
@@ -112,7 +114,7 @@
 
       <!-- Right Column: Dark Brand Card Form -->
       <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-        <form id="quote-form" action="https://formspree.io" method="post" class="p-4 p-md-5 rounded-3 shadow" style="background-color: #2b3940; color: #ffffff;">
+        <form id="quote-form" action="https://formspree.io/f/myejopyl" method="post" class="p-4 p-md-5 rounded-3 shadow" style="background-color: #2b3940; color: #ffffff;">
           <h3 class="fw-bold text-white mb-4">Maintenance enquiry</h3>
 
           <div class="row gy-3">
@@ -201,7 +203,8 @@
         <p class="text-white-50 mb-3">Our Shirebrook-based team provides <strong class="text-white">rapid emergency call-outs (within 45 minutes) across Mansfield, Shirebrook, Bolsover, Warsop, Sutton-in-Ashfield, Worksop &amp; Chesterfield</strong>, alongside planned maintenance and full renovations across Nottingham, Sheffield &amp; the East Midlands.</p>
         <p class="fw-bold text-white fs-5 mb-4">Free quotes. We reply within 90 minutes, 24/7.</p>
         <div class="d-flex flex-wrap gap-3 mb-3">
-          <a href="#get-started" class="btn px-4 py-3 fw-bold text-uppercase" style="background: #feb900; color: #1b2e25; letter-spacing: 0.5px;">Send a Maintenance Enquiry</a>
+          <a href="#get-started" onclick="document.querySelector('#quote-form select[name=\'enquiry_type\']').selectedIndex = 1;" class="btn px-4 py-3 fw-bold text-uppercase" style="background: #feb900; color: #1b2e25; letter-spacing: 0.5px;">Send a Maintenance Enquiry</a>
+
           <a href="https://wa.me" target="_blank" class="btn btn-outline-light px-4 py-3 fw-semibold">
             <i class="bi bi-whatsapp me-2" style="color: #25d366;"></i>Emergency? Message us on WhatsApp
           </a>
@@ -974,19 +977,24 @@
     showPane(4);
   }
 
-  function transferToQuoteForm() {
+    function transferToQuoteForm() {
     var range = document.getElementById('final-range').innerText;
     var meta = document.getElementById('final-meta').innerText;
     var notes = document.getElementById('p-notes').value.trim();
+    var pc = document.getElementById('p-postcode').value.trim().toUpperCase();
     var lines = Object.keys(selectedWorks).map(function(k) {
       var e = selectedWorks[k];
       return '- ' + e.item.name + ' (' + e.qty + ' ' + e.item.unit + ')';
     });
+    var pcInput = document.querySelector('#quote-form input[name="postcode"]');
+    if (pcInput && pc) { pcInput.value = pc; }
+
     var msgBox = document.querySelector('#quote-form textarea[name="message"]');
     if (msgBox) {
       msgBox.value = "Hello Asta Property Maintenance LTD,\n\nI used your Refurbishment Estimator:\nProperty: " + meta + "\nGuide Budget: " + range + "\n" + (notes ? "Notes: " + notes + "\n" : "") + "Selected Works:\n" + lines.join("\n") + "\n\nPlease contact me to arrange a free site visit.";
     }
   }
+
 
   renderCatalog();
 </script>
